@@ -73,8 +73,11 @@ CACanvasAssignment >> name [
 { #category : 'as yet unclassified' }
 CACanvasAssignment >> printOn: aStream [
 	aStream 
-		nextPutAll: 'assignment: '; cr;
-		nextPutAll: self name asString
+		nextPutAll: 'assignment: '; 
+		nextPutAll: self name asString; 
+		nextPut: $(;
+		nextPutAll: self due_at;
+		nextPut: $)
 ]
 
 { #category : 'as yet unclassified' }

@@ -89,11 +89,6 @@ CACanvasCourse >> assignments2 [
 ]
 
 { #category : 'as yet unclassified' }
-CACanvasCourse >> canvasBaseUrl [
-	^ 'https://fontysict.instructure.com'
-]
-
-{ #category : 'as yet unclassified' }
 CACanvasCourse >> contextName [
 	^ contextName
 ]
@@ -148,18 +143,6 @@ CACanvasCourse >> gtActionGradesFor: anAction [
 ]
 
 { #category : 'as yet unclassified' }
-CACanvasCourse >> gtActionPortflowFor: anAction [
-	<gtAction>
-
-	^ anAction button
-		  icon: BrGlamorousVectorIcons hamburger;
-		  priority: 55;
-		  tooltip: 'Open Portflow';
-		  action: [ WebBrowser openOn: self canvasBaseUrl,'/accounts/1/external_tools/23360?launch_type=global_navigation&toolId=portfolio-23360' ].
-
-]
-
-{ #category : 'as yet unclassified' }
 CACanvasCourse >> gtAsignments2For: aView [
 	<gtView>
 	"GET /api/v1/courses/:course_id/rubrics/:rubric_id?include=assessments&style=full"
@@ -185,8 +168,8 @@ CACanvasCourse >> gtAsignmentsFor: aView [
 		priority: 10;
 		items: (self assignments sort: [ :a :b | a due_at <= b due_at ]);
 		column: 'date' text: [ :each | each dueRoped] width: 80;
-		column: 'published' text: [ :each | each published asString asRopedText foreground: (each published ifTrue: [Color brown] ifFalse: [Color veryVeryLightGray]) ] width: 70;
 		column: 'name' text: [ :each | each name asRopedText foreground: each dueDateColor ];
+		column: 'published' text: [ :each | each published asString asRopedText foreground: (each published ifTrue: [Color brown] ifFalse: [Color veryVeryLightGray]) ] width: 70;
 		column: 'obj' text: [ :each | [each asString asRopedText foreground: each dueDateColor ] onErrorDo: ['_'] ].
 		
 		
@@ -236,7 +219,7 @@ CACanvasCourse >> gtPeopleFor: aView [
 		column: 'page'
 			text: [ :each | 
 				allPages
-					detect: [ :page | page title matchesRegex: '.*' , each iAccountNumber , '.*' ]
+					detect: [ :page | page title matchesRegex: '202608nj','.*' , each iAccountNumber , '.*' ]
 					ifNone: [ each iAccountNumber asRopedText foreground: Color gray ] ];
 		send: [ :each | each value ];
 "		actionButtonLabel: 'Prtfl'
@@ -263,6 +246,31 @@ CACanvasCourse >> gtPeopleFor: aView [
 ]
 
 { #category : 'as yet unclassified' }
+CACanvasCourse >> gtPeopleSelectedFor: aView [
+	<gtView>
+	| counter allPages iAccountNrs |
+	counter := 0.
+	allPages := self allLepiterPages.
+	iAccountNrs := self iAccountNrsFromPageTitles: allPages.
+	^ aView columnedList
+		title: 'Selected';
+		priority: 9;
+		items: self selectedPeopleWithPage;
+		column: 'nr'
+			text: [ :eachItem :eachIndex | eachIndex asRopedText foreground: Color gray ]
+			width: 35;
+		column: 'name'
+			text: [ :each | each sortByThisUsing: allPages ]
+			width: 200;
+		column: 'page'
+			text: [ :each | 
+				allPages
+					detect: [ :page | page title matchesRegex: '.*' , each iAccountNumber , '.*' ]
+					ifNone: [ each iAccountNumber asRopedText foreground: Color gray ] ];
+		send: [ :each | each value ]
+]
+
+{ #category : 'as yet unclassified' }
 CACanvasCourse >> gtPortflowEvaluationsFor: aView [
 	<gtView>
 	^ aView columnedList
@@ -274,6 +282,29 @@ CACanvasCourse >> gtPortflowEvaluationsFor: aView [
 		column: 'obj' text: [ :each | [each asString asRopedText foreground: each dueDateColor ] onErrorDo: ['_'] ].
 		
 		
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> iAccountNrFromPageTitle: aPage [
+	| allTitleParts |
+	allTitleParts := aPage
+			collect: [ :page | page title asLowercase splitOn: $. ].
+	^ allTitleParts
+		select: [ :part | 
+			(part size = 7 and: [ part beginsWith: 'i' caseSensitive: false ])
+				and: [ part = ('i' , part allButFirst asInteger asString) ] ]
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> iAccountNrsFromPageTitles: allPages [
+	| allTitleParts |
+	allTitleParts := allPages
+			flatCollect: [ :page | page title asLowercase splitOn: $. ]
+			as: Set.
+	^ allTitleParts
+		select: [ :part | 
+			(part size = 7 and: [ part beginsWith: 'i' caseSensitive: false ])
+				and: [ part = ('i' , part allButFirst asInteger asString) ] ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -302,7 +333,7 @@ CACanvasCourse >> modules [
 	"remark: limited nr (?per_page=110)"
 	| reply rawDatax|
 	reply := ZnClient new
-			url: 'https://fhict.instructure.com/' , 'api/v1/' 
+			url: self canvasBaseUrl , '/api/v1/' 
 				, 'courses/' , self id asString
 				, '/modules';
 			headerAt: 'Authorization' put: ' Bearer ' , self token;
@@ -343,9 +374,9 @@ CACanvasCourse >> people: aPageNr [
 
 	"courseId := 15575 asString."
 
-	"example: ""https://fhict.instructure.com/courses/15575/users"
+	"example: ""https://fontysict.instructure.com/courses/15575/users"
 
-	| reply rawDatax nrPerPage all page |
+	| reply rawDatax nrPerPage all |
 	nrPerPage := 100 asString.
 	reply := ZnClient new
 			url: self canvasBaseUrl , '/api/v1/' , 'courses/' , self id asString
@@ -386,6 +417,11 @@ CACanvasCourse >> published [
 { #category : 'accessing' }
 CACanvasCourse >> rawData: dictionary [
 	rawData := dictionary
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> selectedPeopleWithPage [
+	^ self people
 ]
 
 { #category : 'as yet unclassified' }

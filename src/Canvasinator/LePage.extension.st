@@ -17,6 +17,16 @@ LePage >> contextNameRoped [
 ]
 
 { #category : '*canvasinator' }
+LePage >> isCurrentWeek [
+	^ self isRelativeWeek: 0
+]
+
+{ #category : '*canvasinator' }
+LePage >> isRelativeWeek: anInteger [ 
+	"Current week is 0, next is 1, previous is -1, ..."
+]
+
+{ #category : '*canvasinator' }
 LePage >> sortingIndex [
 	^ self printString
 ]

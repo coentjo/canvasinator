@@ -89,6 +89,15 @@ FontysSemesterOverview class >> for202608_nj [
 ]
 
 { #category : 'accessing' }
+FontysSemesterOverview class >> weekOf: aDate [
+	| dataString |
+	dataString := aDate yyyymmdd.
+	FontysSemesterOverview methodDict
+	.
+	^ -1
+]
+
+{ #category : 'accessing' }
 FontysSemesterOverview >> addWeek: weekNr startingat: startDate [
 	self weeks add: (FontysSemesterWeek named: weekNr startingAt: startDate)
 ]

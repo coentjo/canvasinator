@@ -28,7 +28,7 @@ CASemester >> addCanvasCourse: aCourseId for: aString [
 
 { #category : 'as yet unclassified' }
 CASemester >> allPages [
-	"SHOULD BE DONE NICER (but not now)"
+	"COULD BE DONE NICER (but not now)"
 	| allPages |
 	allPages := OrderedCollection new.
 	fromSnippet database parent databases do: [ :db |
@@ -39,7 +39,7 @@ CASemester >> allPages [
 
 { #category : 'accessing' }
 CASemester >> canvasCourses [
-	^canvasCourses ifNil: [ canvasCourses := OrderedCollection new]
+	^ canvasCourses ifNil: [ canvasCourses := OrderedCollection new]
 ]
 
 { #category : 'as yet unclassified' }
@@ -98,11 +98,27 @@ CASemester >> gtLiveFor: aView [
 		priority: 4;
 		items: self canvasCourses , '-' , self todos sorted;
 		column: 'key'
-			text: [ :each | 
-				[ each contextNameRoped ]
-					onErrorDo: [ '-' asRopedText background: Color gray ] ]
+			text: [ :each | [ each contextNameRoped ] onErrorDo: [ '-' asRopedText background: Color gray ] ]
 			weight: 0.1;
-		column: 'name' text: [ :each | each asString ]
+		column: 'name' text: [ :each | each asString ]";
+		column: 'name'
+			text: [ :page | 
+				| parts part1 partsWithColor result |
+				parts := page title splitOn: $..
+				part1 := (parts at: 1) asRopedText background: Color orange.
+				partsWithColor := parts
+						collectWithIndex: [ :each :index | 
+							| color |
+							color := Color white.
+							(each matchesRegexIgnoringCase: '.*todo.*')
+								ifTrue: [ color := Color orange ].
+							each -> color ].
+				result := '-' asRopedText background: Color green.
+				partsWithColor
+					do: [ :assoc | 
+						result := result , '.' asRopedText
+								, (assoc key asRopedText background: assoc value) ].
+				result ]"
 ]
 
 { #category : 'as yet unclassified' }
@@ -120,7 +136,7 @@ CASemester >> gtPagesFor: aView [
 CASemester >> gtTodosFor: aView [
 	<gtView>
 	| thisWk currentDayString |
-	thisWk := 'wk08'.
+	thisWk := self fontysWeekCode.
 	currentDayString := 'd0' , (Date today weekdayIndex - 1) asString.
 	^ aView columnedList
 		title: 'Todos';
@@ -146,7 +162,7 @@ CASemester >> gtTodosFor: aView [
 				dayString asRopedText
 					background: ((text matchesRegexIgnoringCase: thisWk , '.*')
 							ifTrue: [ currentDayString = dayString
-									ifTrue: [ Color green lighter ]
+									ifTrue: [ Color orange ]
 									ifFalse: [ Color purple muchLighter ] ]
 							ifFalse: [ Color gray muchLighter ]) ]
 			width: 65;
@@ -160,9 +176,9 @@ CASemester >> gtTodosFor: aView [
 							| color |
 							color := Color white.
 							(each matchesRegexIgnoringCase: '.*todo.*')
-								ifTrue: [ color := Color orange muchLighter ].
+								ifTrue: [ color := Color orange ].
 							each -> color ].
-				result := '-' asRopedText.	"background: Color yellow"
+				result := '-' asRopedText background: Color green.
 				partsWithColor
 					do: [ :assoc | 
 						result := result , '.' asRopedText
