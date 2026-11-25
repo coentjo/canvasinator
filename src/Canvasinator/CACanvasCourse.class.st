@@ -321,7 +321,7 @@ CACanvasCourse >> lepDatabase [
 CACanvasCourse >> loadCourseInfo [
 	| reply |
 	reply := ZnClient new 
-	url: 'https://fhict.instructure.com/api/v1/courses/', courseId;
+	url: self canvasBaseUrl, '/api/v1/courses/', courseId;
 	headerAt: 'Authorization' put: ' Bearer ', self token;
 	get. 
 	rawData := STON fromString: reply.
