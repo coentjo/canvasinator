@@ -222,27 +222,11 @@ CACanvasCourse >> gtPeopleFor: aView [
 					detect: [ :page | page title matchesRegex: '202608nj','.*' , each iAccountNumber , '.*' ]
 					ifNone: [ each iAccountNumber asRopedText foreground: Color gray ] ];
 		send: [ :each | each value ];
-"		actionButtonLabel: 'Prtfl'
-			tooltip: 'portflow'
-			action: [ :aButton | 
-				WebBrowser
-					openOn: 'https://fhict.instructure.com/accounts/1/external_tools/23360?launch_type=global_navigation&toolId=portfolio-23360' ];"
-		actionButtonLabel: 'Grades'
-			tooltip: 'grades'
-			action: [ :aButton "aButton phlow spawnTool: pages first" | 
-				WebBrowser
-					openOn: self canvasBaseUrl , '/courses/' , courseId asString , '/gradebook' ];
 		actionButtonLabel: 'att'
 			tooltip: 'attendance'
 			action: [ :aButton "aButton phlow spawnTool: pages first" | 
 				WebBrowser
-					openOn: self canvasBaseUrl , '/courses/' , courseId asString , '/external_tools/1663' ];
-		actionButtonLabel: 'FP'
-			tooltip: 'feedpulse'
-			action: [ :aButton "aButton phlow spawnTool: pages first" | 
-				Clipboard clipboardText: 'wk07 - Coen'.
-				WebBrowser
-					openOn: self canvasBaseUrl , '/courses/' , courseId asString , '/external_tools/1067' ]	"sort: [ :a :b | a sortByThis <= b sortByThis ]"
+					openOn: self canvasBaseUrl , '/courses/' , courseId asString , '/external_tools/1663' ]
 ]
 
 { #category : 'as yet unclassified' }
