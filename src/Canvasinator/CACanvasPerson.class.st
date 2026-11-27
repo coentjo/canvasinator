@@ -242,7 +242,9 @@ CACanvasPerson >> potentialPagesOfWhichTitleContains: aPartOfAPageTitle [
 { #category : 'as yet unclassified' }
 CACanvasPerson >> printOn: aStream [
 	aStream
-		nextPutAll: self semesterAanduiding	"semester-aanduiding: YYYY02 of YYYY08nj (nj: najaar)";
+		"nextPutAll: self semesterAanduiding"	"semester-aanduiding: YYYY02 of YYYY08nj (nj: najaar)"
+		nextPutAll: parent contextNameLong
+		;
 		nextPutAll: '.';
 		nextPutAll: self sortable_name;
 		nextPutAll: self iAccountNumber

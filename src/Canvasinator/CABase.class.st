@@ -17,6 +17,11 @@ CABase >> canvasBaseUrl [
 ]
 
 { #category : 'as yet unclassified' }
+CABase >> contextNameLong [
+	^ self contextName
+]
+
+{ #category : 'as yet unclassified' }
 CABase >> contextNameRoped [
 	^ self contextName asRopedText background: Color lightBlue
 ]

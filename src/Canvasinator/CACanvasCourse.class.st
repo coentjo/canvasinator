@@ -63,7 +63,7 @@ CACanvasCourse >> assignments [
 	"remark: limited nr (?per_page=110)"
 	| reply rawDatax|
 	reply := ZnClient new
-			url: 'https://fhict.instructure.com/' , 'api/v1/' 
+			url: self canvasBaseUrl,'/' , 'api/v1/' 
 				, 'courses/' , self id asString
 				, '/assignments';
 			headerAt: 'Authorization' put: ' Bearer ' , self token;
@@ -96,6 +96,12 @@ CACanvasCourse >> contextName [
 { #category : 'as yet unclassified' }
 CACanvasCourse >> contextName: aString [
 	contextName := aString
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> contextNameLong [
+	^ self contextName
+"	^ parent ifNil: [''] ifNotNil: [parent contextName]""Course has no parent yet"
 ]
 
 { #category : 'as yet unclassified' }
@@ -224,7 +230,7 @@ CACanvasCourse >> gtPeopleFor: aView [
 		send: [ :each | each value ];
 		actionButtonLabel: 'att'
 			tooltip: 'attendance'
-			action: [ :aButton "aButton phlow spawnTool: pages first" | 
+			action: [ :aButton | 
 				WebBrowser
 					openOn: self canvasBaseUrl , '/courses/' , courseId asString , '/external_tools/1663' ]
 ]
