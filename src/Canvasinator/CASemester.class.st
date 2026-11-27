@@ -12,10 +12,10 @@ Class {
 }
 
 { #category : 'accessing' }
-CASemester >> addCanvasCourse: aCourseId day: aString for: aInzetCategory [ 
+CASemester >> addCanvasCourse: aCourseId day: aString for: aSubContextName [ 
 	| course |
 	course := (CACanvasCourse courseId: aCourseId fromSnippet: fromSnippet)
-		contextName: aInzetCategory; 
+		contextName: aSubContextName; 
 		yourself.
 	self canvasCourses add: course
 
@@ -127,7 +127,7 @@ CASemester >> gtPagesFor: aView [
 	^ aView columnedList
 		title: 'Pages';
 		priority: 8;
-		items: self relatedPages; 
+		items: self relatedPages sorted; 
 		column: 'name' text: [ :each | each asString ]
 
 ]
@@ -162,7 +162,7 @@ CASemester >> gtTodosFor: aView [
 				dayString asRopedText
 					background: ((text matchesRegexIgnoringCase: thisWk , '.*')
 							ifTrue: [ currentDayString = dayString
-									ifTrue: [ Color orange ]
+									ifTrue: [ Color green ]
 									ifFalse: [ Color purple muchLighter ] ]
 							ifFalse: [ Color gray muchLighter ]) ]
 			width: 65;
@@ -170,7 +170,7 @@ CASemester >> gtTodosFor: aView [
 			text: [ :page | 
 				| parts part1 partsWithColor result |
 				parts := page title splitOn: $..
-				part1 := (parts at: 1) asRopedText background: Color orange.
+				part1 := (parts at: 1) asRopedText background: Color green.
 				partsWithColor := parts
 						collectWithIndex: [ :each :index | 
 							| color |
