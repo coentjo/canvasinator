@@ -83,7 +83,9 @@ CACanvasPerson >> gtDirectoriesFor: aView [
 		view: #gtTreeFor:;
 		actionButtonIcon: BrGlamorousVectorIcons link
 			tooltip: 'open'
-			action: [ :dir | WebBrowser openOn: self directory pathString ]
+			action: [ :dir | 
+				self directory ensureCreateDirectory.
+				WebBrowser openOn: self directory pathString ]
 ]
 
 { #category : 'as yet unclassified' }
