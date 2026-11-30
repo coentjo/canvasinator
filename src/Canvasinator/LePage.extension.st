@@ -27,6 +27,12 @@ LePage >> isRelativeWeek: anInteger [
 ]
 
 { #category : '*canvasinator' }
+LePage >> isTodo [
+	^ self title matchesRegexIgnoringCase: '.*todo.*'
+
+]
+
+{ #category : '*canvasinator' }
 LePage >> sortingIndex [
 	^ self printString
 ]

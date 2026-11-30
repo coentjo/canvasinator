@@ -168,21 +168,24 @@ CASemester >> gtTodosFor: aView [
 			width: 65;
 		column: 'name'
 			text: [ :page | 
-				| parts part1 partsWithColor result |
+				| parts part1 partsWithColor result numPartsToSkip |
 				parts := page title splitOn: $..
 				part1 := (parts at: 1) asRopedText background: Color green.
 				partsWithColor := parts
 						collectWithIndex: [ :each :index | 
 							| color |
 							color := Color white.
-							(each matchesRegexIgnoringCase: '.*todo.*')
+							page isTodo
 								ifTrue: [ color := Color orange ].
 							each -> color ].
 				result := '-' asRopedText background: Color green.
+				numPartsToSkip := 1.
 				partsWithColor
-					do: [ :assoc | 
-						result := result , '.' asRopedText
-								, (assoc key asRopedText background: assoc value) ].
+					do: [ :assoc |
+						numPartsToSkip > 0 
+							ifTrue: [numPartsToSkip := numPartsToSkip - 1]
+							ifFalse: [result := result , '.' asRopedText
+								, (assoc key asRopedText background: assoc value) ]].
 				result ]
 ]
 

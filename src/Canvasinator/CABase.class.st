@@ -8,7 +8,7 @@ Class {
 
 { #category : 'as yet unclassified' }
 CABase class >> fontysWeekNummer [
-	^ 12
+	^ 13
 ]
 
 { #category : 'as yet unclassified' }
