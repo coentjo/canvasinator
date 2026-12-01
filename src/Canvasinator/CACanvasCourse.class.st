@@ -154,7 +154,7 @@ CACanvasCourse >> gtAsignments2For: aView [
 	"GET /api/v1/courses/:course_id/rubrics/:rubric_id?include=assessments&style=full"
 	^ aView columnedList
 		title: 'Assignments2';
-		priority: 11;
+		priority: 15;
 		items: (self assignments2 "sort: [ :a :b | a due_at <= b due_at ]");
 		column: 'x' text: [ :each | each  ]
 "		column: 'date' text: [ :each | each dueRoped] width: 80;
@@ -171,7 +171,7 @@ CACanvasCourse >> gtAsignmentsFor: aView [
 	"GET /api/v1/courses/:course_id/rubrics/:rubric_id?include=assessments&style=full"
 	^ aView columnedList
 		title: 'Assignments';
-		priority: 10;
+		priority: 13;
 		items: (self assignments sort: [ :a :b | a due_at <= b due_at ]);
 		column: 'date' text: [ :each | each dueRoped] width: 80;
 		column: 'name' text: [ :each | each name asRopedText foreground: each dueDateColor ];
@@ -204,6 +204,36 @@ CACanvasCourse >> gtModulesFor: aView [
 			text: [ :each | 
 				each asRopedText
 					foreground: (each published ifTrue: [ Color orange ] ifFalse: [ Color lightGray ]) ]
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> gtPagesFor: aView [
+	<gtView>
+	| counter allPages studentPages |
+	counter := 0.
+	allPages := self allLepiterPages.
+	studentPages := allPages select: [ :each | each title matchesRegexIgnoringCase: '.*', '202608nj','.*', contextName,'.*', '\.I\d\d\d', '.*' ].
+	^ aView columnedList
+		title: 'Pages';
+		priority: 11;
+		items: studentPages sorted
+	"
+	^ aView columnedList
+		title: 'Pages';
+		priority: 10;
+		items: self people;
+		column: 'nr'
+			text: [ :eachItem :eachIndex | eachIndex asRopedText foreground: Color gray ]
+			width: 35;
+		column: 'name'
+			text: [ :each | each sortByThisUsing: allPages ]
+			width: 200;
+		column: 'page'
+			text: [ :each | 
+				allPages
+					detect: [ :page | page title matchesRegex: '202608nj','.*' , each iAccountNumber , '.*' ]
+					ifNone: [ each iAccountNumber asRopedText foreground: Color gray ] ];
+		send: [ :each | each value ]"
 ]
 
 { #category : 'as yet unclassified' }

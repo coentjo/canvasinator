@@ -179,7 +179,7 @@ CASemester >> gtTodosFor: aView [
 								ifTrue: [ color := Color orange ].
 							each -> color ].
 				result := '-' asRopedText background: Color green.
-				numPartsToSkip := 1.
+				numPartsToSkip := 2.
 				partsWithColor
 					do: [ :assoc |
 						numPartsToSkip > 0 
