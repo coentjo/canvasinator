@@ -12,6 +12,11 @@ CABase class >> fontysWeekNummer [
 ]
 
 { #category : 'as yet unclassified' }
+CABase >> canvasApiBaseUrl [
+	^ self canvasBaseUrl, '/courses/'
+]
+
+{ #category : 'as yet unclassified' }
 CABase >> canvasBaseUrl [
 	^ 'https://fontysict.instructure.com'
 ]
@@ -24,6 +29,16 @@ CABase >> contextNameLong [
 { #category : 'as yet unclassified' }
 CABase >> contextNameRoped [
 	^ self contextName asRopedText background: Color lightBlue
+]
+
+{ #category : 'as yet unclassified' }
+CABase >> currentDayNumber [
+	^ Date today weekdayIndex - 1
+]
+
+{ #category : 'as yet unclassified' }
+CABase >> currentDayStringCode [
+	^ 'd0' , self currentDayNumber asString
 ]
 
 { #category : 'as yet unclassified' }

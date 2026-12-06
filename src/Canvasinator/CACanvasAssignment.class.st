@@ -49,6 +49,24 @@ CACanvasAssignment >> due_at [
 ]
 
 { #category : 'as yet unclassified' }
+CACanvasAssignment >> gtLiveFor: aView [
+	<gtView>
+	^ aView columnedList
+		title: 'Live';
+		priority: 5;
+		items: self rubric_settings;
+		column: 'Name'
+			text: [ :each | each description asRopedText foreground: Color orange darker ];
+		column: 'Description' text: [ :each | each long_description ];
+		actionButtonIcon: BrGlamorousVectorIcons target
+			tooltip: 'attendance'
+			action: [ :aButton "aButton phlow spawnTool: pages first" | 
+				WebBrowser
+					openOn: self canvasApiBaseUrl , self courseId asString
+							, '/gradebook/speed_grader?assignment_id=273514&anonymous_id=3hz3G&student_id=39655' ]
+]
+
+{ #category : 'as yet unclassified' }
 CACanvasAssignment >> gtRubricFor: aView [
 	<gtView>
 	^ aView columnedList

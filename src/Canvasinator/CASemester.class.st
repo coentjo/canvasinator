@@ -137,7 +137,7 @@ CASemester >> gtTodosFor: aView [
 	<gtView>
 	| thisWk currentDayString |
 	thisWk := self fontysWeekCode.
-	currentDayString := 'd0' , (Date today weekdayIndex - 1) asString.
+	currentDayString := self currentDayStringCode.
 	^ aView columnedList
 		title: 'Todos';
 		priority: 10;
@@ -175,17 +175,17 @@ CASemester >> gtTodosFor: aView [
 						collectWithIndex: [ :each :index | 
 							| color |
 							color := Color white.
-							page isTodo
+							(each matchesRegexIgnoringCase: '.*todo.*')
 								ifTrue: [ color := Color orange ].
 							each -> color ].
 				result := '-' asRopedText background: Color green.
 				numPartsToSkip := 2.
 				partsWithColor
-					do: [ :assoc |
-						numPartsToSkip > 0 
-							ifTrue: [numPartsToSkip := numPartsToSkip - 1]
-							ifFalse: [result := result , '.' asRopedText
-								, (assoc key asRopedText background: assoc value) ]].
+					do: [ :assoc | 
+						numPartsToSkip > 0
+							ifTrue: [ numPartsToSkip := numPartsToSkip - 1 ]
+							ifFalse: [ result := result , '.' asRopedText
+										, (assoc key asRopedText background: assoc value) ] ].
 				result ]
 ]
 
