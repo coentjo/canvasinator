@@ -7,8 +7,16 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
+CABase class >> fontysWeekCode [
+	| wkNr wkNrIn2digits |
+	wkNr := CABase fontysWeekNummer asString.
+	wkNrIn2digits := wkNr size < 2 ifTrue: ['0',wkNr] ifFalse: [wkNr].
+	^ 'wk' , wkNrIn2digits
+]
+
+{ #category : 'as yet unclassified' }
 CABase class >> fontysWeekNummer [
-	^ 13
+	^ 14
 ]
 
 { #category : 'as yet unclassified' }

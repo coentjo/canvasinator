@@ -186,9 +186,9 @@ CACanvasPerson >> gtPagesFor: aView [
 		actionButtonLabel: 'FP'
 			tooltip: 'feedpulse'
 			action: [ :aButton "aButton phlow spawnTool: pages first" | 
-				Clipboard clipboardText: 'wk07 - Coen'.
+				Clipboard clipboardText: CABase fontysWeekNummer asString,' - Coen'.
 				WebBrowser
-					openOn: 'https://fhict.instructure.com/courses/' , self courseId asString
+					openOn: self canvasBaseUrl,'/courses/' , self courseId asString
 							, '/external_tools/1067' ]
 ]
 

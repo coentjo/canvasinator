@@ -136,7 +136,7 @@ CASemester >> gtPagesFor: aView [
 CASemester >> gtTodosFor: aView [
 	<gtView>
 	| thisWk currentDayString |
-	thisWk := self fontysWeekCode.
+	thisWk := self class fontysWeekCode.
 	currentDayString := self currentDayStringCode.
 	^ aView columnedList
 		title: 'Todos';
