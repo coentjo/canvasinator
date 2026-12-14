@@ -16,7 +16,7 @@ CABase class >> fontysWeekCode [
 
 { #category : 'as yet unclassified' }
 CABase class >> fontysWeekNummer [
-	^ 14
+	^ 15
 ]
 
 { #category : 'as yet unclassified' }
