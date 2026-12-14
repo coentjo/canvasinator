@@ -184,12 +184,20 @@ CACanvasCourse >> gtAsignmentsFor: aView [
 { #category : 'as yet unclassified' }
 CACanvasCourse >> gtLiveFor: aView [
 	<gtView>
+	| msgs |
+	msgs := OrderedCollection new.
+	self incompletenessCheck: (self contextName isNil) addMsg: 'When creating this CACanvasCourse use ">>contextName:"' to: msgs.
+	self incompletenessCheck: (fromSnippet isNil) addMsg: 'When creating this CACanvasCourse use ">>fromSnippet:"' to: msgs.
+	msgs addAll: ({'always'.
+			'    remember'.
+			'        you are unique'.
+			'          ...just like everybody else' asRopedText} collect: [ :each | each asRopedText background: Color yellow]).
+
 	^ aView columnedList
 		title: 'Live';
 		priority: 5;
-		items: { 'always' . '    remember' . '        you are unique' . '          ...just like everybody else' };
-		column: 'x' text: [ :s | s asRopedText background: Color yellow]
-
+		items: msgs;
+		column: 'x' text: [ :s | s ]
 ]
 
 { #category : 'as yet unclassified' }
@@ -330,6 +338,11 @@ CACanvasCourse >> iAccountNrsFromPageTitles: allPages [
 { #category : 'as yet unclassified' }
 CACanvasCourse >> id [
 	^ courseId asString
+]
+
+{ #category : 'as yet unclassified' }
+CACanvasCourse >> incompletenessCheck: aBool addMsg: aString to: msgs [ 
+	aBool ifTrue: [msgs add: (aString asRopedText background: Color orange)]
 ]
 
 { #category : 'as yet unclassified' }
